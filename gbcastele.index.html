@@ -1,0 +1,1604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GB Castle | Yelagiri</title>
+    <!-- Google Fonts for Luxury Editorial Look -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #121c16;
+            --bg-light: #f5f0e6;
+            --text-dark: #121c16;
+            --text-light: #f5f0e6;
+            --accent-gold: #c2a66e;
+            --card-dark: #1b2821;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            transition: background-color 0.5s ease, color 0.5s ease;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body.light-theme {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+        }
+
+        /* Anime Night Sky Theme Mode */
+        body.anime-night-theme {
+            background: linear-gradient(135deg, #090b16 0%, #111827 50%, #1f1b2e 100%) !important;
+            color: #e2e8f0 !important;
+        }
+
+        #anime-sky-container {
+            display: none;
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        body.anime-night-theme #anime-sky-container {
+            display: block;
+        }
+
+        .anime-moon {
+            position: absolute;
+            top: 60px;
+            right: 80px;
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle at 30% 30%, #fffdfa, #fef08a);
+            border-radius: 50%;
+            box-shadow: 0 0 40px rgba(254, 240, 138, 0.6), 0 0 80px rgba(254, 240, 138, 0.3);
+            z-index: 1;
+        }
+
+        .anime-mountains {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 35vh;
+            background: url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=2000&q=80') no-repeat bottom center;
+            background-size: cover;
+            opacity: 0.35;
+            z-index: 2;
+            filter: brightness(0.4) contrast(1.3);
+        }
+
+        .anime-city-lights {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 15vh;
+            background: radial-gradient(ellipse at bottom, rgba(251, 191, 36, 0.25) 0%, rgba(244, 63, 94, 0.15) 40%, transparent 80%);
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        #fireworks-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 4;
+        }
+
+        nav, #home-page, #gallery-page, #booking-screen, #bill-screen, #success-screen, footer, #redirect-modal-overlay {
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 60px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background: linear-gradient(to bottom, rgba(18,28,22,0.9), transparent);
+        }
+
+        body.light-theme nav {
+            background: linear-gradient(to bottom, rgba(245,240,230,0.9), transparent);
+        }
+
+        body.anime-night-theme nav {
+            background: linear-gradient(to bottom, rgba(9, 11, 22, 0.85), transparent) !important;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .logo-area svg {
+            width: 28px;
+            height: 28px;
+            fill: currentColor;
+        }
+
+        .logo-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .logo-text span {
+            font-size: 0.65rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            opacity: 0.8;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: inherit;
+            font-size: 0.95rem;
+            font-weight: 400;
+            opacity: 0.9;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover { opacity: 1; }
+
+        .cracker-theme-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+            text-decoration: none;
+        }
+
+        .cracker-theme-btn:hover {
+            transform: scale(1.15) rotate(15deg);
+            background: rgba(194, 166, 110, 0.3);
+            box-shadow: 0 0 15px var(--accent-gold);
+        }
+
+        .book-btn {
+            background-color: #f5f0e6 !important;
+            color: #121c16 !important;
+            padding: 10px 22px;
+            border-radius: 30px;
+            font-weight: 700 !important;
+            text-decoration: none;
+            transition: transform 0.2s, background-color 0.2s;
+            display: inline-block;
+        }
+
+        body.light-theme .book-btn {
+            background-color: #121c16 !important;
+            color: #f5f0e6 !important;
+        }
+
+        .book-btn:hover { transform: scale(1.03); opacity: 0.95; }
+
+        .glowing-gallery-btn {
+            font-family: 'Cinzel', serif !important;
+            font-weight: 700 !important;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #ffffff !important;
+            padding: 9px 20px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            background: rgba(255, 255, 255, 0.08);
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.9), 0 0 16px rgba(255, 255, 255, 0.6), 0 0 24px rgba(255, 255, 255, 0.4);
+            box-shadow: 0 0 12px rgba(255, 255, 255, 0.3), inset 0 0 8px rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease-in-out;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .glowing-gallery-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            text-shadow: 0 0 12px rgba(255, 255, 255, 1), 0 0 22px rgba(255, 255, 255, 0.8), 0 0 32px rgba(255, 255, 255, 0.6);
+            box-shadow: 0 0 18px rgba(255, 255, 255, 0.5), inset 0 0 12px rgba(255, 255, 255, 0.4);
+            transform: scale(1.05);
+        }
+
+        /* Hero Section */
+        header.hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 60px;
+            position: relative;
+        }
+
+        .hero-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 40px;
+        }
+
+        .hero-title h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 5.5rem;
+            font-weight: 400;
+            line-height: 1.05;
+            max-width: 700px;
+            font-style: italic;
+        }
+
+        .hero-title h2 span {
+            font-style: normal;
+            color: var(--accent-gold);
+        }
+
+        .hero-desc {
+            max-width: 350px;
+            font-size: 1rem;
+            line-height: 1.6;
+            opacity: 0.85;
+        }
+
+        .arch-image-card {
+            width: 340px;
+            height: 440px;
+            border-radius: 200px 200px 20px 20px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .arch-image-card img { width: 100%; height: 100%; object-fit: cover; }
+
+        .weather-badge {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(18, 28, 22, 0.75);
+            backdrop-filter: blur(10px);
+            padding: 12px 20px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.85rem;
+        }
+
+        .highlights-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            border-top: 1px solid rgba(255,255,255,0.15);
+            border-bottom: 1px solid rgba(255,255,255,0.15);
+            padding: 30px 60px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-style: italic;
+        }
+
+        body.light-theme .highlights-bar { border-color: rgba(0,0,0,0.15); }
+
+        /* Sticky Hills Vacation Showcase */
+        .room-scroll-container {
+            position: relative;
+            height: 400vh;
+        }
+
+        .room-sticky-stage {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            width: 100%;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .room-bg-layer { position: absolute; inset: 0; z-index: 1; }
+        .room-bg-layer img {
+            position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.8s ease-in-out, transform 1.2s ease-out; transform: scale(1.05);
+        }
+        .room-bg-layer img.active { opacity: 1; transform: scale(1); }
+
+        .room-overlay-dark {
+            position: absolute; inset: 0; background: linear-gradient(to top, rgba(18,28,22,0.95) 0%, rgba(18,28,22,0.4) 50%, rgba(18,28,22,0.7) 100%); z-index: 2;
+        }
+
+        body.anime-night-theme .room-overlay-dark {
+            background: linear-gradient(to top, rgba(15, 23, 42, 0.9) 0%, rgba(15, 23, 42, 0.3) 50%, rgba(15, 23, 42, 0.6) 100%) !important;
+        }
+
+        .room-top-nav-bar {
+            position: relative; z-index: 10; padding: 100px 60px 0 60px; display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .room-tab-item {
+            padding-bottom: 15px; font-size: 0.85rem; letter-spacing: 2px; text-transform: uppercase; color: rgba(255, 255, 255, 0.5); transition: color 0.4s ease; position: relative;
+        }
+        .room-tab-item.active { color: #ffffff; font-weight: 600; }
+        .room-tab-item.active::after {
+            content: ''; position: absolute; bottom: -1px; left: 0; width: 100%; height: 2px; background: var(--accent-gold);
+        }
+
+        .room-bottom-content-box {
+            position: relative; z-index: 10; padding: 0 60px 80px 60px; max-width: 800px;
+        }
+        .room-step-indicator { font-size: 0.9rem; letter-spacing: 2px; text-transform: uppercase; color: var(--accent-gold); margin-bottom: 12px; display: block; }
+        .room-title-text { font-family: 'Playfair Display', serif; font-size: 4.5rem; font-weight: 400; line-height: 1.1; margin-bottom: 20px; color: #ffffff; transition: opacity 0.4s ease, transform 0.4s ease; }
+        .room-desc-text { font-size: 1.15rem; line-height: 1.7; color: rgba(255, 255, 255, 0.85); max-width: 550px; transition: opacity 0.4s ease, transform 0.4s ease; }
+
+        .animate-fade-up { opacity: 0; transform: translateY(20px); }
+        .animate-fade-in { opacity: 1; transform: translateY(0); }
+
+        /* Interactive Section */
+        .interactive-section {
+            padding: 120px 60px; min-height: 90vh; display: flex; flex-direction: column; justify-content: center; background: transparent; position: relative; z-index: 20;
+        }
+
+        .welcome-prompt-box h2 { font-family: 'Playfair Display', serif; font-size: 4rem; font-weight: 400; margin-bottom: 30px; font-style: italic; }
+        .name-input-container { display: flex; align-items: center; border-bottom: 2px solid currentColor; max-width: 700px; padding-bottom: 15px; gap: 20px; margin-bottom: 40px; }
+        .name-input-container input { background: transparent; border: none; font-size: 2.5rem; color: inherit; outline: none; width: 100%; font-family: 'Playfair Display', serif; }
+        .name-input-container input::placeholder { opacity: 0.3; }
+
+        .arrow-submit-btn {
+            background: var(--text-light); color: var(--bg-dark); border: none; width: 50px; height: 50px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; transition: transform 0.2s;
+        }
+        body.light-theme .arrow-submit-btn { background: var(--text-dark); color: var(--text-light); }
+        .arrow-submit-btn:hover { transform: scale(1.1); }
+
+        .quick-amenities { display: flex; gap: 60px; margin-top: 50px; opacity: 0.8; font-size: 1.1rem; }
+        .quick-amenities div span { display: block; font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; opacity: 0.6; margin-top: 4px; }
+
+        /* Gallery Page */
+        #gallery-page {
+            display: none;
+            padding: 140px 60px 80px 60px;
+        }
+
+        .gallery-header-box {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 60px auto;
+        }
+
+        .gallery-header-box h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.8rem;
+            font-weight: 400;
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .gallery-card {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            height: 300px;
+            background: rgba(0,0,0,0.05);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .gallery-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        /* Booking Screen */
+        #booking-screen { display: none; padding: 120px 60px 80px 60px; }
+        .booking-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; }
+        .booking-card-box { background: rgba(0, 0, 0, 0.03); border: 1px solid rgba(0, 0, 0, 0.1); border-radius: 20px; padding: 35px; }
+        .booking-card-box h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
+
+        .calendar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; font-size: 1.2rem; font-family: 'Playfair Display', serif; }
+        .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; text-align: center; font-size: 0.9rem; }
+        .calendar-grid div { padding: 10px 0; border-radius: 50%; cursor: pointer; transition: background 0.2s; }
+        .calendar-grid div.day-header { font-weight: 600; opacity: 0.5; cursor: default; }
+        .calendar-grid div.selected { background: var(--text-dark); color: var(--text-light); font-weight: 600; }
+        .calendar-grid div.in-range { background: rgba(194, 166, 110, 0.25); }
+        .calendar-grid div.booked-slot { background: rgba(255, 80, 80, 0.2); color: #ff6b6b; text-decoration: line-through; cursor: not-allowed; opacity: 0.5; }
+
+        .form-group { margin-bottom: 25px; }
+        .form-group label { display: block; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; opacity: 0.7; }
+        .form-group input[type="text"], .form-group input[type="tel"] {
+            width: 100%; background: transparent; border: 1px solid rgba(0,0,0,0.2); padding: 12px 16px; border-radius: 8px; color: inherit; font-size: 1rem; outline: none;
+        }
+
+        .counter-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .counter-controls { display: flex; align-items: center; gap: 15px; }
+        .counter-btn { background: transparent; border: 1px solid currentColor; width: 32px; height: 32px; border-radius: 50%; color: inherit; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+
+        .room-options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .room-opt-card { border: 1px solid rgba(0,0,0,0.2); border-radius: 12px; padding: 20px; cursor: pointer; transition: all 0.3s; }
+        .room-opt-card.selected { background: #1b2821; color: #f5f0e6; border-color: var(--accent-gold); }
+        .room-opt-card h4 { font-family: 'Playfair Display', serif; font-size: 1.2rem; margin-bottom: 8px; }
+        .room-opt-card p { font-size: 0.8rem; opacity: 0.8; line-height: 1.4; }
+
+        .addon-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .addon-box { border: 1px solid rgba(0,0,0,0.15); padding: 15px; border-radius: 10px; cursor: pointer; display: flex; align-items: flex-start; gap: 12px; }
+        .addon-box.selected { background: rgba(194, 166, 110, 0.15); border-color: var(--accent-gold); }
+
+        .booking-action-bar {
+            background: var(--card-dark); color: var(--text-light); padding: 25px 40px; border-radius: 16px; display: flex; justify-content: space-between; align-items: center; margin-top: 40px;
+        }
+        .booking-summary-details { display: flex; gap: 30px; font-size: 0.85rem; }
+        .booking-summary-details div span { display: block; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.5; margin-bottom: 4px; }
+
+        .submit-request-btn {
+            background: var(--text-light); color: var(--bg-dark); border: none; padding: 15px 30px; border-radius: 30px; font-weight: 600; cursor: pointer; font-size: 1rem; display: flex; align-items: center; gap: 10px; transition: transform 0.2s;
+        }
+        .submit-request-btn:hover { transform: scale(1.02); }
+
+        /* Selections Checklist Page */
+        #bill-screen {
+            display: none;
+            padding: 140px 60px 100px 60px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        #bill-screen h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-style: italic;
+            font-weight: 400;
+            margin-bottom: 10px;
+        }
+
+        .bill-card-container {
+            background: rgba(0,0,0,0.03);
+            border: 1px solid rgba(0,0,0,0.1);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 30px 0 40px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .bill-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px dashed rgba(0,0,0,0.15);
+            padding-bottom: 20px;
+            margin-bottom: 25px;
+        }
+
+        .bill-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 10px;
+        }
+
+        .bill-table th {
+            text-align: left;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            opacity: 0.5;
+            padding-bottom: 15px;
+        }
+
+        .bill-table td {
+            padding: 14px 0;
+            font-size: 1.05rem;
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+        }
+
+        .bill-btn-group {
+            display: flex;
+            gap: 20px;
+            justify-content: flex-end;
+        }
+
+        /* Modal Overlay */
+        #redirect-modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(18, 28, 22, 0.92);
+            backdrop-filter: blur(12px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .redirect-modal-card {
+            background: #1b2821; border: 1px solid rgba(194, 166, 110, 0.3); border-radius: 24px; padding: 30px 25px; max-width: 340px; width: 100%; text-align: center; color: #f5f0e6; box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+        }
+
+        .circular-timer-wrapper {
+            position: relative; width: 110px; height: 110px; margin: 0 auto 15px auto; display: flex; align-items: center; justify-content: center;
+        }
+
+        .circular-timer-wrapper svg {
+            position: absolute; top: 0; left: 0; width: 110px; height: 110px; transform: rotate(-90deg);
+        }
+
+        .circular-timer-wrapper circle { fill: none; stroke-width: 5; }
+        .timer-bg-circle { stroke: rgba(255, 255, 255, 0.1); }
+        .timer-progress-circle {
+            stroke: var(--accent-gold); stroke-dasharray: 283; stroke-dashoffset: 0; stroke-linecap: round; transition: stroke-dashoffset 1s linear;
+        }
+
+        .tiny-bed-stage { position: relative; width: 75px; height: 50px; }
+        .tiny-bed { position: absolute; bottom: 4px; left: 5px; right: 5px; height: 22px; background: #2a3d32; border-radius: 6px; border-bottom: 3px solid #142018; }
+        .tiny-headboard { position: absolute; bottom: 4px; left: 2px; width: 8px; height: 32px; background: var(--accent-gold); border-radius: 4px 0 0 4px; }
+        .tiny-pillow { position: absolute; bottom: 22px; left: 10px; width: 16px; height: 10px; background: #ffffff; border-radius: 4px; }
+        .tiny-sleeper {
+            position: absolute; bottom: 21px; left: 12px; width: 18px; height: 18px; background: #fce2c4; border-radius: 50%; animation: breathing 2.5s ease-in-out infinite;
+        }
+        .tiny-sleeper::before { content: 'u u'; position: absolute; top: 4px; left: 3px; font-size: 6px; font-weight: bold; color: #8d5b30; letter-spacing: 2px; }
+        .tiny-blanket { position: absolute; bottom: 4px; left: 22px; right: 5px; height: 24px; background: #c2a66e; border-radius: 6px 6px 0 0; }
+        .tiny-zzz { position: absolute; top: -5px; right: 12px; font-family: 'Playfair Display', serif; font-weight: bold; font-size: 14px; color: var(--accent-gold); animation: floatZ 2s infinite ease-out; }
+
+        @keyframes breathing { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+        @keyframes floatZ { 0% { opacity: 0; transform: translate(0, 10px) scale(0.6); } 50% { opacity: 1; } 100% { opacity: 0; transform: translate(10px, -15px) scale(1.2); } }
+
+        .timer-number-display { position: absolute; font-size: 0.8rem; font-weight: 600; color: var(--accent-gold); letter-spacing: 1px; }
+
+        .redirect-modal-card h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 8px; font-weight: 400; }
+        .redirect-modal-card p { font-size: 0.85rem; opacity: 0.8; line-height: 1.4; }
+
+        #success-screen { display: none; padding: 140px 60px 100px 60px; max-width: 900px; margin: 0 auto; }
+        #success-screen h2 { font-family: 'Playfair Display', serif; font-size: 4rem; font-style: italic; font-weight: 400; margin-bottom: 20px; }
+        #success-screen p { font-size: 1.1rem; opacity: 0.8; margin-bottom: 40px; }
+
+        .confirmation-summary-box { background: rgba(0,0,0,0.03); border: 1px solid rgba(0,0,0,0.1); border-radius: 16px; padding: 30px; margin-bottom: 40px; }
+        .summary-row { display: flex; justify-content: space-between; padding: 15px 0; border-bottom: 1px solid rgba(0,0,0,0.08); }
+
+        .back-home-btn { background: transparent; border: 1px solid currentColor; padding: 14px 28px; border-radius: 30px; color: inherit; cursor: pointer; font-weight: 500; transition: background 0.2s; }
+        .back-home-btn:hover { background: rgba(0,0,0,0.05); }
+
+        footer { padding: 60px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; align-items: flex-end; font-size: 0.9rem; opacity: 0.8; }
+        body.light-theme footer { border-color: rgba(0,0,0,0.1); }
+
+        @media(max-width: 900px) {
+            .hero-content, .booking-grid, .gallery-grid, footer { flex-direction: column; grid-template-columns: 1fr; }
+            .hero-title h2, .room-title-text { font-size: 3.2rem; }
+            .room-top-nav-bar { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Anime Night Sky Theme Layers -->
+    <div id="anime-sky-container">
+        <div class="anime-moon"></div>
+        <div class="anime-mountains"></div>
+        <div class="anime-city-lights"></div>
+        <canvas id="fireworks-canvas"></canvas>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <a href="#" class="logo-area" onclick="showSection('home')">
+            <svg viewBox="0 0 24 24"><path d="M12 2L2 19h20L12 2zm0 3.8l6.7 11.2H5.3L12 5.8z"/></svg>
+            <div class="logo-text">
+                <h1>GB CASTLE</h1>
+                <span>Yelagiri</span>
+            </div>
+        </a>
+        <div class="nav-links">
+            <a href="#rooms-section" onclick="showSection('home')">The Experience</a>
+            <a href="#" onclick="scrollToBooking()">Stay</a>
+            <a href="#" class="glowing-gallery-btn" onclick="showSection('gallery')">Pictures</a>
+            <button class="cracker-theme-btn" id="cracker-toggle-btn" onclick="toggleAnimeNightTheme()" title="Toggle Anime Night Sky Theme">🎆</button>
+            <a href="#" class="book-btn" onclick="scrollToBooking()">Book a stay</a>
+        </div>
+    </nav>
+
+    <!-- PAGE 1: HOME -->
+    <div id="home-page">
+        <header class="hero">
+            <div class="hero-content">
+                <div class="hero-title">
+                    <h2>Wake inside <br>the hills of <span>Yelagiri.</span></h2>
+                </div>
+                <div>
+                    <p class="hero-desc">Fall asleep in linen, wake to eucalyptus mist. Scroll to explore the pure bliss of a mountain vacation.</p>
+                </div>
+                <div class="arch-image-card">
+                    <img src="https://drive.google.com/thumbnail?id=1a6kJOPxcTKeFy7a6IH5KOYz3EDCXXn-n&sz=w1000" alt="Yelagiri Valley View">
+                    <div class="weather-badge">
+                        <span>12°</span>
+                        <span>Morning Mist</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="highlights-bar">
+            <div>Eucalyptus mornings</div>
+            <div>Bonfire nights</div>
+            <div>Escaping into the mist</div>
+        </div>
+
+        <div class="room-scroll-container" id="rooms-section">
+            <div class="room-sticky-stage">
+                <div class="room-bg-layer">
+                    <img src="https://drive.google.com/thumbnail?id=1a6kJOPxcTKeFy7a6IH5KOYz3EDCXXn-n&sz=w1000" class="room-bg-img active" alt="Mountain Morning">
+                    <img src="https://drive.google.com/thumbnail?id=1V6GIlp8vxCK3FQw69yB-cEEyooxClrl0&sz=w1000" class="room-bg-img" alt="Slow Living">
+                    <img src="https://drive.google.com/thumbnail?id=1eUzOmargOrsYp4sKNdawFiCkHm4Zavhz&sz=w1000" class="room-bg-img" alt="Fresh Air">
+                    <img src="https://drive.google.com/thumbnail?id=1jRxzsVeaHCE8klZRNOLNBSNLu6eFoHrS&sz=w1000" class="room-bg-img" alt="Endless Horizons">
+                </div>
+                <div class="room-overlay-dark"></div>
+
+                <div class="room-top-nav-bar">
+                    <div class="room-tab-item active" id="tab-0">01 MORNING MIST</div>
+                    <div class="room-tab-item" id="tab-1">02 SLOW VACATION</div>
+                    <div class="room-tab-item" id="tab-2">03 CRISP AIR</div>
+                    <div class="room-tab-item" id="tab-3">04 VALLEY VIEWS</div>
+                </div>
+
+                <div class="room-bottom-content-box">
+                    <span class="room-step-indicator" id="room-step-num">01 — MORNING MIST</span>
+                    <h3 class="room-title-text animate-fade-in" id="room-title-text">Where mornings arrive wrapped in clouds.</h3>
+                    <p class="room-desc-text animate-fade-in" id="room-desc-text">There is a special quiet in the hills when the fog rolls through the valley before the sun breaks.</p>
+                </div>
+            </div>
+        </div>
+
+        <section class="interactive-section" id="booking-trigger-section">
+            <div class="welcome-prompt-box">
+                <span style="font-size: 0.85rem; letter-spacing: 3px; text-transform: uppercase; opacity: 0.6; display: block; margin-bottom: 10px;">The View is Yours</span>
+                <h2>Welcome to GB Castle.</h2>
+                <div class="name-input-container">
+                    <input type="text" id="guest-name-input" placeholder="Your full name" autocomplete="off">
+                    <button class="arrow-submit-btn" onclick="submitGuestName()">&#8594;</button>
+                </div>
+                <div class="quick-amenities">
+                    <div>AC & Non-AC <span>Villa Rooms</span></div>
+                    <div>Campfire <span>On Request</span></div>
+                    <div>4,600 ft <span>Above Sea Level</span></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- GALLERY PAGE -->
+    <div id="gallery-page">
+        <div class="gallery-header-box">
+            <span style="font-size: 0.85rem; letter-spacing: 3px; text-transform: uppercase; color: var(--accent-gold); display: block; margin-bottom: 10px;">Property Showcase</span>
+            <h2>Pictures of GB Castle</h2>
+            <p style="opacity: 0.8;">Explore our villa photos — from bedrooms and living spaces to balcony mountain views.</p>
+        </div>
+
+        <div class="gallery-grid">
+            <div class="gallery-card"><img src="https://drive.google.com/thumbnail?id=1a6kJOPxcTKeFy7a6IH5KOYz3EDCXXn-n&sz=w1000" alt="Gallery Photo"></div>
+            <div class="gallery-card"><img src="https://drive.google.com/thumbnail?id=1V6GIlp8vxCK3FQw69yB-cEEyooxClrl0&sz=w1000" alt="Gallery Photo"></div>
+            <div class="gallery-card"><img src="https://drive.google.com/thumbnail?id=1eUzOmargOrsYp4sKNdawFiCkHm4Zavhz&sz=w1000" alt="Gallery Photo"></div>
+            <div class="gallery-card"><img src="https://drive.google.com/thumbnail?id=1jRxzsVeaHCE8klZRNOLNBSNLu6eFoHrS&sz=w1000" alt="Gallery Photo"></div>
+            <div class="gallery-card"><img src="https://drive.google.com/thumbnail?id=1UKhooYlxvszgbMGc-7IUOxqWtyqaO4hW&sz=w1000" alt="Gallery Photo"></div>
+            <div class="gallery-card"><img src="https://drive.google.com/thumbnail?id=1WPzHzz8RSCXce80w6ApKoF7InnQ9v5iF&sz=w1000" alt="Gallery Photo"></div>
+            <div class="gallery-card"><img src="https://drive.google.com/thumbnail?id=1MwL8mOhxFXAnog4ZvIZZJc8VdK16sckP&sz=w1000" alt="Gallery Photo"></div>
+            <div class="gallery-card"><img src="https://drive.google.com/thumbnail?id=1qTQbqwkdWAgk8JFefzF-z_TFVLM9CRIc&sz=w1000" alt="Gallery Photo"></div>
+            <div class="gallery-card"><img src="https://drive.google.com/thumbnail?id=1b_eekr89EWEldjYToUUYYUW9co3ImfGB&sz=w1000" alt="Gallery Photo"></div>
+            <div class="gallery-card"><img src="https://drive.google.com/thumbnail?id=1q8eaqRxS6B2942qNc9fnkrw3MidXQKgr&sz=w1000" alt="Gallery Photo"></div>
+            <div class="gallery-card"><img src="https://drive.google.com/thumbnail?id=1roc-aJFHQybIwuDAt5imbJ50mcZ-fOa4&sz=w1000" alt="Gallery Photo"></div>
+            <div class="gallery-card"><img src="https://drive.google.com/thumbnail?id=1QiGJvVQxox7AKwGjgUUEy3KUPTEWFD5X&sz=w1000" alt="Gallery Photo"></div>
+            <div class="gallery-card"><img src="https://drive.google.com/thumbnail?id=1ffYpg7Nu3exhOfnq8Mb_fnt6ReYpU-q8&sz=w1000" alt="Gallery Photo"></div>
+            <div class="gallery-card"><img src="https://drive.google.com/thumbnail?id=1tLP35m0WuR2Xd7lWC1bBW8VN5SbPAB2A&sz=w1000" alt="Gallery Photo"></div>
+            <div class="gallery-card"><img src="https://drive.google.com/thumbnail?id=1tYccv35-fhrzO0iwRtTBb65B1HwxoU4f&sz=w1000" alt="Gallery Photo"></div>
+            <div class="gallery-card"><img src="https://drive.google.com/thumbnail?id=1Sh6eg6yYEZo_M638Cvl1X7okzqetQNWj&sz=w1000" alt="Gallery Photo"></div>
+        </div>
+    </div>
+
+    <!-- BOOKING SCREEN -->
+    <div id="booking-screen">
+        <div style="margin-bottom: 40px;">
+            <span style="font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; opacity: 0.6;">Reservation • GB Castle Yelagiri</span>
+            <h2 style="font-family: 'Playfair Display', serif; font-size: 3.5rem; font-weight: 400; font-style: italic; margin-top: 5px;">Villa Type</h2>
+            <p id="personalized-greeting" style="margin-top: 10px; font-size: 1.1rem; opacity: 0.8;"></p>
+        </div>
+
+        <div class="booking-grid">
+            <div class="booking-card-box">
+                <h3>01 Your dates *</h3>
+                <div class="calendar-header">
+                    <button onclick="changeMonth(-1)" style="background:none; border:none; color:inherit; cursor:pointer; font-size:1rem;">&lt;</button>
+                    <span id="calendar-month-year">October 2026</span>
+                    <button onclick="changeMonth(1)" style="background:none; border:none; color:inherit; cursor:pointer; font-size:1rem;">&gt;</button>
+                </div>
+                <div class="calendar-grid" id="calendar-days-container"></div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 30px;">
+                <div class="booking-card-box">
+                    <h3>02 Guest details *</h3>
+                    <div class="form-group">
+                        <label>Name</label>
+                        <input type="text" id="confirm-name" readonly>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label>Phone number *</label>
+                        <input type="tel" id="phone-number-input" placeholder="Enter valid phone number">
+                        <small id="phone-error" style="color: #ff6b6b; display: none; margin-top: 5px;">Please enter a valid phone number.</small>
+                    </div>
+                </div>
+
+                <div class="booking-card-box">
+                    <h3>03 Guest count *</h3>
+                    <div class="counter-row">
+                        <div>
+                            <strong>Adults</strong>
+                            <div style="font-size: 0.75rem; opacity: 0.6;">Ages 13 and above</div>
+                        </div>
+                        <div class="counter-controls">
+                            <button class="counter-btn" onclick="updateAdults(-1)">-</button>
+                            <span id="adults-count">2</span>
+                            <button class="counter-btn" onclick="updateAdults(1)">+</button>
+                        </div>
+                    </div>
+                    <div class="counter-row" style="margin-bottom: 0;">
+                        <div>
+                            <strong>Kids</strong>
+                            <div style="font-size: 0.75rem; opacity: 0.6;">Ages 2 - 12</div>
+                        </div>
+                        <div class="counter-controls">
+                            <button class="counter-btn" onclick="updateKids(-1)">-</button>
+                            <span id="kids-count">0</span>
+                            <button class="counter-btn" onclick="updateKids(1)">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="booking-card-box">
+                    <h3>04 Climate control *</h3>
+                    <div class="room-options-grid">
+                        <div class="room-opt-card selected" id="opt-ac" onclick="setRoomType('AC Room')">
+                            <h4>AC Room</h4>
+                            <p>Climate-controlled comfort, all year.</p>
+                        </div>
+                        <div class="room-opt-card" id="opt-nonac" onclick="setRoomType('Non-AC Room')">
+                            <h4>Non-AC Room</h4>
+                            <p>Let the cool mountain breeze in.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="booking-card-box">
+                    <h3>05 Occupancy *</h3>
+                    <div class="room-options-grid">
+                        <div class="room-opt-card selected" id="opt-full" onclick="setOccupancyType('Full Villa')">
+                            <h4>Full Villa</h4>
+                            <p>It's for you only; no other guest will accompany you.</p>
+                        </div>
+                        <div class="room-opt-card" id="opt-half" onclick="setOccupancyType('Half Villa (Sharing)')">
+                            <h4>Half Villa (Sharing)</h4>
+                            <p>Either the top or bottom floor is provided for you alone while the other floor is for some other guests.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="booking-card-box">
+                    <h3>Additional features <span style="font-size: 0.75rem; font-weight: 300; opacity: 0.6; font-style: normal;">Optional</span></h3>
+                    <div class="addon-grid">
+                        <div class="addon-box" id="addon-campfire" onclick="toggleAddon('campfire')">
+                            <input type="checkbox" id="check-campfire" style="margin-top: 3px;">
+                            <div>
+                                <strong style="font-size: 0.9rem; display: block; margin-bottom: 3px;">Campfire</strong>
+                                <span style="font-size: 0.75rem; opacity: 0.7;">A crackling bonfire under the stars.</span>
+                            </div>
+                        </div>
+                        <div class="addon-box selected" id="addon-drinks" onclick="toggleAddon('drinks')">
+                            <input type="checkbox" id="check-drinks" checked style="margin-top: 3px;">
+                            <div>
+                                <strong style="font-size: 0.9rem; display: block; margin-bottom: 3px;">Drinks permission</strong>
+                                <span style="font-size: 0.75rem; opacity: 0.7;">Permission to enjoy drinks on property.</span>
+                            </div>
+                        </div>
+                        <div class="addon-box selected" id="addon-indoor" onclick="toggleAddon('indoor')">
+                            <input type="checkbox" id="check-indoor" checked style="margin-top: 3px;">
+                            <div>
+                                <strong style="font-size: 0.9rem; display: block; margin-bottom: 3px;">Indoor games</strong>
+                                <span style="font-size: 0.75rem; opacity: 0.7;">Carrom, board games & cards.</span>
+                            </div>
+                        </div>
+                        <div class="addon-box selected" id="addon-outdoor" onclick="toggleAddon('outdoor')">
+                            <input type="checkbox" id="check-outdoor" checked style="margin-top: 3px;">
+                            <div>
+                                <strong style="font-size: 0.9rem; display: block; margin-bottom: 3px;">Outdoor games</strong>
+                                <span style="font-size: 0.75rem; opacity: 0.7;">Badminton, cricket & lawn space.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="booking-action-bar">
+            <div class="booking-summary-details">
+                <div><span>Nights</span><b id="summary-nights">6 nights</b></div>
+                <div><span>Guests</span><b id="summary-guests">2 adults · 0 kids</b></div>
+                <div><span>Climate</span><b id="summary-room">AC Room</b></div>
+                <div><span>Occupancy</span><b id="summary-occupancy">Full Villa</b></div>
+            </div>
+            <button class="submit-request-btn" onclick="goToBillPage()">
+                Review Selections <span>&#8594;</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- SELECTIONS CHECKLIST PAGE -->
+    <div id="bill-screen">
+        <span style="font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; opacity: 0.6;">Review Selections • GB Castle</span>
+        <h2>Your Selected Preferences</h2>
+        <p style="opacity: 0.8; font-size: 1rem;">Here is the complete list of everything you selected for your stay before sending it to WhatsApp.</p>
+
+        <div class="bill-card-container">
+            <div class="bill-header-row">
+                <div>
+                    <h3 id="bill-guest-name" style="font-family: 'Playfair Display', serif; font-size: 1.6rem; margin-bottom: 4px;">Guest</h3>
+                    <p id="bill-dates-str" style="font-size: 0.85rem; opacity: 0.7;">Check-In: Oct 24, 2026 — Check-Out: Oct 30, 2026</p>
+                </div>
+                <div style="text-align: right;">
+                    <span style="font-size: 0.75rem; letter-spacing: 1px; text-transform: uppercase; opacity: 0.5; display: block;">REF ID</span>
+                    <strong style="font-size: 1rem; color: var(--accent-gold);">GBC-29E5E9</strong>
+                </div>
+            </div>
+
+            <table class="bill-table">
+                <thead>
+                    <tr>
+                        <th>Selected Category</th>
+                        <th>Chosen Option / Detail</th>
+                    </tr>
+                </thead>
+                <tbody id="bill-table-body">
+                    <!-- Populated dynamically -->
+                </tbody>
+            </table>
+        </div>
+
+        <div class="bill-btn-group">
+            <button class="back-home-btn" onclick="showSection('booking')">← Edit Selections</button>
+            <button class="submit-request-btn" onclick="confirmAndSendWhatsApp()">
+                Confirm & Open WhatsApp <span>&#8594;</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- REDIRECT LOADING MODAL -->
+    <div id="redirect-modal-overlay">
+        <div class="redirect-modal-card">
+            <div class="circular-timer-wrapper">
+                <svg>
+                    <circle class="timer-bg-circle" cx="55" cy="55" r="45"></circle>
+                    <circle class="timer-progress-circle" id="timer-progress" cx="55" cy="55" r="45"></circle>
+                </svg>
+                <div class="timer-number-display" id="timer-count">3s</div>
+            </div>
+            <div style="display: flex; justify-content: center; margin-bottom: 12px;">
+                <div class="tiny-bed-stage">
+                    <div class="tiny-bed"></div>
+                    <div class="tiny-headboard"></div>
+                    <div class="tiny-pillow"></div>
+                    <div class="tiny-sleeper"></div>
+                    <div class="tiny-blanket"></div>
+                    <div class="tiny-zzz">z Z</div>
+                </div>
+            </div>
+            <h3>Preparing WhatsApp</h3>
+            <p>Handing over your reservation details to GB Castle...</p>
+        </div>
+    </div>
+
+    <!-- SUCCESS SCREEN -->
+    <div id="success-screen">
+        <span style="font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; opacity: 0.6;">Request Received • Ref 29E5E9</span>
+        <h2>The hills are waiting, guest.</h2>
+        <p id="success-subtitle">WhatsApp has opened with your booking details ready to send to GB Castle. Here's what was requested:</p>
+
+        <div class="confirmation-summary-box">
+            <div class="summary-row">
+                <span style="opacity: 0.6;">CHECK-IN</span>
+                <strong id="conf-checkin">Sat, 24 Oct 2026</strong>
+            </div>
+            <div class="summary-row">
+                <span style="opacity: 0.6;">CHECK-OUT</span>
+                <strong id="conf-checkout">Fri, 30 Oct 2026</strong>
+            </div>
+            <div class="summary-row">
+                <span style="opacity: 0.6;">GUESTS</span>
+                <strong id="conf-guests">2 adults · 0 kids</strong>
+            </div>
+            <div class="summary-row">
+                <span style="opacity: 0.6;">CLIMATE</span>
+                <strong id="conf-room">AC Room</strong>
+            </div>
+            <div class="summary-row">
+                <span style="opacity: 0.6;">OCCUPANCY</span>
+                <strong id="conf-occupancy">Full Villa</strong>
+            </div>
+            <div class="summary-row" style="border-bottom: none;">
+                <span style="opacity: 0.6;">ADD-ONS</span>
+                <strong id="conf-addons">Drinks permission, Indoor games, Outdoor games</strong>
+            </div>
+        </div>
+
+        <button class="back-home-btn" onclick="resetToHome()">Back to GB Castle</button>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div>
+            <div class="logo-text" style="margin-bottom: 15px;">
+                <h1>GB CASTLE</h1>
+                <span>Yelagiri</span>
+            </div>
+            <p style="opacity: 0.7; font-size: 0.85rem;">8939747688 · Yelagiri Hills, Tamil Nadu, India</p>
+        </div>
+        <div style="text-align: right;">
+            <p style="opacity: 0.6; font-size: 0.8rem;">Experience modern luxury in the hills.</p>
+        </div>
+    </footer>
+
+    <!-- Script Logic -->
+    <script>
+        // LIVE GOOGLE APPS SCRIPT URL LINKED TO YOUR GOOGLE CALENDAR
+        const CALENDAR_API_URL = "https://script.google.com/macros/s/AKfycbzUeENyg86IfIrg0yVMTI2me7XtIKkt9teJS9-oELR36FhULV1uOVCJ4I0y1SXgj-MWoA/exec";
+        let bookedDatesList = [];
+
+        let appState = {
+            guestName: "",
+            phoneNumber: "",
+            adults: 2,
+            kids: 0,
+            roomType: "AC Room",
+            occupancyType: "Full Villa",
+            addons: { campfire: false, drinks: true, indoor: true, outdoor: true },
+            checkInDate: new Date(2026, 9, 24),
+            checkOutDate: new Date(2026, 9, 30),
+            selectingCheckIn: true
+        };
+
+        const roomSlides = [
+            { step: "01 — MORNING MIST", title: "Where mornings arrive wrapped in clouds.", desc: "There is a special quiet in the hills when the fog rolls through the valley before the sun breaks." },
+            { step: "02 — SLOW VACATION", title: "A genuine escape from the rush of the city.", desc: "Leave behind traffic horns and deadlines. Here, time stretches out across green valleys and quiet forest trails." },
+            { step: "03 — CRISP AIR", title: "Breathe deep in 4,600 feet of altitude.", desc: "Fill your lungs with cool eucalyptus breezes and fresh mountain air that instantly clears the mind." },
+            { step: "04 — VALLEY VIEWS", title: "Sunsets and stargazing above the clouds.", desc: "Spend your evenings by the campfire under brilliant open skies, surrounded by endless mountain ridges." }
+        ];
+
+        let currentActiveSlide = -1;
+
+        // Fetch Booked Dates from Google Calendar on Load
+        async function fetchBookedDatesFromCalendar() {
+            try {
+                const response = await fetch(CALENDAR_API_URL);
+                bookedDatesList = await response.json();
+                renderCalendar();
+            } catch (err) {
+                console.log("Calendar sync fallback active", err);
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            fetchBookedDatesFromCalendar();
+        });
+
+        window.addEventListener('scroll', () => {
+            const section = document.getElementById('rooms-section');
+            if(!section || document.getElementById('gallery-page').style.display === 'block') return;
+            const rect = section.getBoundingClientRect();
+            const scrollDist = -rect.top;
+            const maxScroll = section.offsetHeight - window.innerHeight;
+
+            if (scrollDist >= 0 && scrollDist <= maxScroll) {
+                const progress = scrollDist / maxScroll;
+                let activeIndex = Math.min(3, Math.floor(progress * 4));
+
+                if(activeIndex !== currentActiveSlide) {
+                    currentActiveSlide = activeIndex;
+                    const titleNode = document.getElementById('room-title-text');
+                    const descNode = document.getElementById('room-desc-text');
+                    
+                    titleNode.classList.remove('animate-fade-in');
+                    titleNode.classList.add('animate-fade-up');
+                    descNode.classList.remove('animate-fade-in');
+                    descNode.classList.add('animate-fade-up');
+
+                    setTimeout(() => {
+                        document.getElementById('room-step-num').innerText = roomSlides[activeIndex].step;
+                        titleNode.innerText = roomSlides[activeIndex].title;
+                        descNode.innerText = roomSlides[activeIndex].desc;
+                        titleNode.classList.remove('animate-fade-up');
+                        titleNode.classList.add('animate-fade-in');
+                        descNode.classList.remove('animate-fade-up');
+                        descNode.classList.add('animate-fade-in');
+                    }, 150);
+
+                    const bgImgs = document.querySelectorAll('.room-bg-img');
+                    bgImgs.forEach((img, idx) => {
+                        if (idx === activeIndex) img.classList.add('active');
+                        else img.classList.remove('active');
+                    });
+
+                    for(let i = 0; i < 4; i++) {
+                        const tab = document.getElementById(`tab-${i}`);
+                        if (i === activeIndex) tab.classList.add('active');
+                        else tab.classList.remove('active');
+                    }
+                }
+            }
+        });
+
+        function showSection(section) {
+            document.getElementById('home-page').style.display = section === 'home' ? 'block' : 'none';
+            document.getElementById('gallery-page').style.display = section === 'gallery' ? 'block' : 'none';
+            document.getElementById('booking-screen').style.display = section === 'booking' ? 'block' : 'none';
+            document.getElementById('bill-screen').style.display = section === 'bill' ? 'block' : 'none';
+            document.getElementById('success-screen').style.display = section === 'success' ? 'block' : 'none';
+            
+            if(section === 'home') {
+                if(!document.body.classList.contains('anime-night-theme')) {
+                    document.body.classList.remove('light-theme');
+                }
+            } else {
+                if(!document.body.classList.contains('anime-night-theme')) {
+                    document.body.classList.add('light-theme');
+                }
+            }
+
+            window.scrollTo(0,0);
+        }
+
+        function scrollToBooking() {
+            showSection('home');
+            document.getElementById('booking-trigger-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function submitGuestName() {
+            const nameInput = document.getElementById('guest-name-input').value.trim();
+            if(!nameInput) {
+                alert("Please enter your name to proceed.");
+                return;
+            }
+            appState.guestName = nameInput;
+            document.getElementById('confirm-name').value = nameInput;
+            document.getElementById('personalized-greeting').innerText = `Hello ${nameInput}, tell us when you'd like to wake up in the hills.`;
+            
+            showSection('booking');
+        }
+
+        let currentMonth = 9;
+        let currentYear = 2026;
+
+        function renderCalendar() {
+            const container = document.getElementById('calendar-days-container');
+            container.innerHTML = '';
+            
+            const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+            days.forEach(d => {
+                const div = document.createElement('div');
+                div.className = 'day-header';
+                div.innerText = d;
+                container.appendChild(div);
+            });
+
+            const firstDayIndex = new Date(currentYear, currentMonth, 1).getDay();
+            const totalDays = new Date(currentYear, currentMonth + 1, 0).getDate();
+
+            document.getElementById('calendar-month-year').innerText = new Date(currentYear, currentMonth).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+
+            for(let i = 0; i < firstDayIndex; i++) {
+                container.appendChild(document.createElement('div'));
+            }
+
+            for(let d = 1; d <= totalDays; d++) {
+                const dayDiv = document.createElement('div');
+                dayDiv.innerText = d;
+                const thisDate = new Date(currentYear, currentMonth, d);
+
+                // Format date as YYYY-MM-DD to match Google Calendar sync array
+                const yearStr = thisDate.getFullYear();
+                const monthStr = String(thisDate.getMonth() + 1).padStart(2, '0');
+                const dayStr = String(thisDate.getDate()).padStart(2, '0');
+                const formattedDateStr = `${yearStr}-${monthStr}-${dayStr}`;
+
+                const isBooked = bookedDatesList.includes(formattedDateStr);
+
+                if (isBooked) {
+                    dayDiv.classList.add('booked-slot');
+                    dayDiv.title = "Already Booked";
+                } else {
+                    if(thisDate.toDateString() === appState.checkInDate.toDateString()) {
+                        dayDiv.classList.add('selected');
+                    } else if(thisDate.toDateString() === appState.checkOutDate.toDateString()) {
+                        dayDiv.classList.add('selected');
+                    } else if(thisDate > appState.checkInDate && thisDate < appState.checkOutDate) {
+                        dayDiv.classList.add('in-range');
+                    }
+                    dayDiv.onclick = () => selectDate(thisDate);
+                }
+
+                container.appendChild(dayDiv);
+            }
+        }
+
+        function changeMonth(dir) {
+            currentMonth += dir;
+            if(currentMonth > 11) { currentMonth = 0; currentYear++; }
+            if(currentMonth < 0) { currentMonth = 11; currentYear--; }
+            renderCalendar();
+        }
+
+        function selectDate(date) {
+            if(appState.selectingCheckIn || date <= appState.checkInDate) {
+                appState.checkInDate = date;
+                let checkout = new Date(date);
+                checkout.setDate(checkout.getDate() + 6);
+                appState.checkOutDate = checkout;
+                appState.selectingCheckIn = false;
+            } else {
+                appState.checkOutDate = date;
+                appState.selectingCheckIn = true;
+            }
+            renderCalendar();
+            updateSummaryBar();
+        }
+
+        function updateAdults(val) {
+            appState.adults = Math.max(1, appState.adults + val);
+            document.getElementById('adults-count').innerText = appState.adults;
+            updateSummaryBar();
+        }
+
+        function updateKids(val) {
+            appState.kids = Math.max(0, appState.kids + val);
+            document.getElementById('kids-count').innerText = appState.kids;
+            updateSummaryBar();
+        }
+
+        function setRoomType(type) {
+            appState.roomType = type;
+            if(type === 'AC Room') {
+                document.getElementById('opt-ac').classList.add('selected');
+                document.getElementById('opt-nonac').classList.remove('selected');
+            } else {
+                document.getElementById('opt-nonac').classList.add('selected');
+                document.getElementById('opt-ac').classList.remove('selected');
+            }
+            updateSummaryBar();
+        }
+
+        function setOccupancyType(type) {
+            appState.occupancyType = type;
+            if(type === 'Full Villa') {
+                document.getElementById('opt-full').classList.add('selected');
+                document.getElementById('opt-half').classList.remove('selected');
+            } else {
+                document.getElementById('opt-half').classList.add('selected');
+                document.getElementById('opt-full').classList.remove('selected');
+            }
+            updateSummaryBar();
+        }
+
+        function toggleAddon(addon) {
+            appState.addons[addon] = !appState.addons[addon];
+            const box = document.getElementById(`addon-${addon}`);
+            const check = document.getElementById(`check-${addon}`);
+            check.checked = appState.addons[addon];
+            if(appState.addons[addon]) box.classList.add('selected');
+            else box.classList.remove('selected');
+        }
+
+        function updateSummaryBar() {
+            const diffTime = Math.abs(appState.checkOutDate - appState.checkInDate);
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            document.getElementById('summary-nights').innerText = `${diffDays} nights`;
+            document.getElementById('summary-guests').innerText = `${appState.adults} adults · ${appState.kids} kids`;
+            document.getElementById('summary-room').innerText = appState.roomType;
+            document.getElementById('summary-occupancy').innerText = appState.occupancyType;
+        }
+
+        function goToBillPage() {
+            const phone = document.getElementById('phone-number-input').value.trim();
+            if(!phone || phone.length < 8) {
+                document.getElementById('phone-error').style.display = 'block';
+                return;
+            }
+            document.getElementById('phone-error').style.display = 'none';
+            appState.phoneNumber = phone;
+
+            const options = { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' };
+            const checkInStr = appState.checkInDate.toLocaleDateString('en-US', options);
+            const checkOutStr = appState.checkOutDate.toLocaleDateString('en-US', options);
+            const diffTime = Math.abs(appState.checkOutDate - appState.checkInDate);
+            const nights = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+            document.getElementById('bill-guest-name').innerText = `Guest: ${appState.guestName} (${phone})`;
+            document.getElementById('bill-dates-str').innerText = `Check-In: ${checkInStr} — Check-Out: ${checkOutStr} (${nights} Nights)`;
+
+            let tbody = document.getElementById('bill-table-body');
+            tbody.innerHTML = `
+                <tr>
+                    <td><strong>Stay Duration</strong></td>
+                    <td>${nights} Nights (${checkInStr} to ${checkOutStr})</td>
+                </tr>
+                <tr>
+                    <td><strong>Guest Count</strong></td>
+                    <td>${appState.adults} Adults, ${appState.kids} Kids</td>
+                </tr>
+                <tr>
+                    <td><strong>Climate Control</strong></td>
+                    <td>${appState.roomType}</td>
+                </tr>
+                <tr>
+                    <td><strong>Occupancy Type</strong></td>
+                    <td>${appState.occupancyType}</td>
+                </tr>
+            `;
+
+            let activeAddonsList = [];
+            if(appState.addons.campfire) activeAddonsList.push("Campfire");
+            if(appState.addons.drinks) activeAddonsList.push("Drinks permission");
+            if(appState.addons.indoor) activeAddonsList.push("Indoor games");
+            if(appState.addons.outdoor) activeAddonsList.push("Outdoor games");
+
+            tbody.innerHTML += `
+                <tr>
+                    <td><strong>Additional Features</strong></td>
+                    <td>${activeAddonsList.join(', ') || 'None selected'}</td>
+                </tr>
+            `;
+
+            showSection('bill');
+        }
+
+        function confirmAndSendWhatsApp() {
+            const options = { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' };
+            const checkInStr = appState.checkInDate.toLocaleDateString('en-US', options);
+            const checkOutStr = appState.checkOutDate.toLocaleDateString('en-US', options);
+
+            let activeAddons = [];
+            if(appState.addons.campfire) activeAddons.push("Campfire");
+            if(appState.addons.drinks) activeAddons.push("Drinks permission");
+            if(appState.addons.indoor) activeAddons.push("Indoor games");
+            if(appState.addons.outdoor) activeAddons.push("Outdoor games");
+            const addonsStr = activeAddons.join(', ') || 'None';
+
+            const ownerWhatsApp = "918939747688";
+            const message = `🏰 *New Villa Booking Request - GB Castle*%0A%0A` +
+                            `👤 *Guest Name:* ${appState.guestName}%0A` +
+                            `📞 *Phone:* ${appState.phoneNumber}%0A` +
+                            `📅 *Check-In:* ${checkInStr}%0A` +
+                            `📅 *Check-Out:* ${checkOutStr}%0A` +
+                            `👥 *Guests:* ${appState.adults} adults, ${appState.kids} kids%0A` +
+                            `❄️ *Climate:* ${appState.roomType}%0A` +
+                            `🏠 *Occupancy:* ${appState.occupancyType}%0A` +
+                            `✨ *Add-ons:* ${addonsStr}`;
+
+            const whatsappUrl = `https://wa.me/${ownerWhatsApp}?text=${message}`;
+
+            const modal = document.getElementById('redirect-modal-overlay');
+            const timerCount = document.getElementById('timer-count');
+            const timerProgress = document.getElementById('timer-progress');
+            
+            modal.style.display = 'flex';
+            let timeLeft = 3;
+            const totalCircumference = 283;
+            
+            timerCount.innerText = `${timeLeft}s`;
+            timerProgress.style.strokeDashoffset = '0';
+
+            const countdownInterval = setInterval(() => {
+                timeLeft--;
+                if(timeLeft > 0) {
+                    timerCount.innerText = `${timeLeft}s`;
+                    const offset = totalCircumference * (1 - timeLeft / 3);
+                    timerProgress.style.strokeDashoffset = offset;
+                } else {
+                    clearInterval(countdownInterval);
+                    timerCount.innerText = '0s';
+                    timerProgress.style.strokeDashoffset = totalCircumference;
+                    modal.style.display = 'none';
+
+                    window.location.href = whatsappUrl;
+
+                    document.getElementById('conf-checkin').innerText = checkInStr;
+                    document.getElementById('conf-checkout').innerText = checkOutStr;
+                    document.getElementById('conf-guests').innerText = `${appState.adults} adults · ${appState.kids} kids`;
+                    document.getElementById('conf-room').innerText = appState.roomType;
+                    document.getElementById('conf-occupancy').innerText = appState.occupancyType;
+                    document.getElementById('conf-addons').innerText = addonsStr;
+
+                    document.getElementById('bill-screen').style.display = 'none';
+                    document.getElementById('success-screen').style.display = 'block';
+                    window.scrollTo(0,0);
+                }
+            }, 1000);
+        }
+
+        function resetToHome() {
+            showSection('home');
+            document.getElementById('guest-name-input').value = '';
+            document.getElementById('phone-number-input').value = '';
+        }
+
+        /* Japanese Anime Fireworks Engine */
+        const canvas = document.getElementById('fireworks-canvas');
+        const ctx = canvas.getContext('2d');
+        let fireworks = [];
+        let particles = [];
+        let sparks = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class FireworkShell {
+            constructor() {
+                this.x = Math.random() * (canvas.width * 0.8) + (canvas.width * 0.1);
+                this.y = canvas.height;
+                this.targetY = Math.random() * (canvas.height * 0.45) + (canvas.height * 0.1);
+                this.speed = Math.random() * 3 + 7;
+                this.angle = -Math.PI / 2 + (Math.random() * 0.3 - 0.15);
+                this.vx = Math.cos(this.angle) * this.speed;
+                this.vy = Math.sin(this.angle) * this.speed;
+                this.hue = Math.random() * 360;
+                this.brightness = Math.random() * 20 + 70;
+                this.exploded = false;
+                this.trail = [];
+            }
+            update() {
+                this.trail.push({ x: this.x, y: this.y });
+                if (this.trail.length > 8) this.trail.shift();
+
+                this.x += this.vx;
+                this.y += this.vy;
+                this.vy += 0.05;
+
+                if (this.vy >= 0 || this.y <= this.targetY) {
+                    this.exploded = true;
+                    this.explode();
+                }
+            }
+            draw() {
+                ctx.beginPath();
+                for (let i = 0; i < this.trail.length; i++) {
+                    const p = this.trail[i];
+                    if (i === 0) ctx.moveTo(p.x, p.y);
+                    else ctx.lineTo(p.x, p.y);
+                }
+                ctx.strokeStyle = `hsla(${this.hue}, 100%, ${this.brightness}%, 0.7)`;
+                ctx.lineWidth = 2.5;
+                ctx.stroke();
+
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, 3, 0, Math.PI * 2);
+                ctx.fillStyle = '#ffffff';
+                ctx.shadowBlur = 12;
+                ctx.shadowColor = `hsl(${this.hue}, 100%, 50%)`;
+                ctx.fill();
+                ctx.shadowBlur = 0;
+            }
+            explode() {
+                particles.push(new FlashBloom(this.x, this.y, this.hue));
+                const particleCount = 120 + Math.floor(Math.random() * 60);
+                const isPeony = Math.random() > 0.4;
+
+                for (let i = 0; i < particleCount; i++) {
+                    particles.push(new BurstParticle(this.x, this.y, this.hue, isPeony));
+                }
+            }
+        }
+
+        class FlashBloom {
+            constructor(x, y, hue) {
+                this.x = x;
+                this.y = y;
+                this.radius = 5;
+                this.maxRadius = Math.random() * 40 + 60;
+                this.hue = hue;
+                this.alpha = 1;
+            }
+            update() {
+                this.radius += (this.maxRadius - this.radius) * 0.2;
+                this.alpha -= 0.08;
+            }
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, this.alpha);
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `hsl(${this.hue}, 100%, 85%)`;
+                ctx.shadowBlur = 25;
+                ctx.shadowColor = `hsl(${this.hue}, 100%, 50%)`;
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        class BurstParticle {
+            constructor(x, y, hue, isPeony) {
+                this.x = x;
+                this.y = y;
+                this.hue = hue + (Math.random() * 30 - 15);
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 8 + 1.5;
+                this.vx = Math.cos(angle) * speed;
+                this.vy = Math.sin(angle) * speed;
+                this.friction = 0.95;
+                this.gravity = 0.07;
+                this.alpha = 1;
+                this.decay = Math.random() * 0.012 + 0.008;
+                this.isPeony = isPeony;
+                this.trail = [];
+            }
+            update() {
+                this.trail.push({ x: this.x, y: this.y });
+                if (this.trail.length > 5) this.trail.shift();
+
+                this.vx *= this.friction;
+                this.vy *= this.friction;
+                this.vy += this.gravity;
+                this.x += this.vx;
+                this.y += this.vy;
+                this.alpha -= this.decay;
+
+                if (Math.random() < 0.3) {
+                    sparks.push(new Spark(this.x, this.y, this.hue));
+                }
+            }
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, this.alpha);
+                
+                if (this.trail.length > 1) {
+                    ctx.beginPath();
+                    for (let i = 0; i < this.trail.length; i++) {
+                        const t = this.trail[i];
+                        if (i === 0) ctx.moveTo(t.x, t.y);
+                        else ctx.lineTo(t.x, t.y);
+                    }
+                    ctx.strokeStyle = `hsla(${this.hue}, 100%, 70%, 0.4)`;
+                    ctx.lineWidth = 1.5;
+                    ctx.stroke();
+                }
+
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.isPeony ? 2 : 1.5, 0, Math.PI * 2);
+                ctx.fillStyle = `hsl(${this.hue}, 100%, 75%)`;
+                ctx.shadowBlur = 8;
+                ctx.shadowColor = `hsl(${this.hue}, 100%, 60%)`;
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        class Spark {
+            constructor(x, y, hue) {
+                this.x = x;
+                this.y = y;
+                this.vx = (Math.random() - 0.5) * 1.5;
+                this.vy = (Math.random() - 0.5) * 1.5;
+                this.alpha = 1;
+                this.decay = Math.random() * 0.04 + 0.03;
+                this.hue = hue;
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                this.alpha -= this.decay;
+            }
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, this.alpha);
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, 1, 0, Math.PI * 2);
+                ctx.fillStyle = '#ffffff';
+                ctx.shadowBlur = 5;
+                ctx.shadowColor = `hsl(${this.hue}, 100%, 80%)`;
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        function animateFireworks() {
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.22)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            if (Math.random() < 0.045) {
+                fireworks.push(new FireworkShell());
+            }
+
+            for (let i = fireworks.length - 1; i >= 0; i--) {
+                fireworks[i].update();
+                fireworks[i].draw();
+                if (fireworks[i].exploded) {
+                    fireworks.splice(i, 1);
+                }
+            }
+
+            for (let i = particles.length - 1; i >= 0; i--) {
+                particles[i].update();
+                particles[i].draw();
+                if (particles[i].alpha <= 0) {
+                    particles.splice(i, 1);
+                }
+            }
+
+            for (let i = sparks.length - 1; i >= 0; i--) {
+                sparks[i].update();
+                sparks[i].draw();
+                if (sparks[i].alpha <= 0) {
+                    sparks.splice(i, 1);
+                }
+            }
+
+            if (document.body.classList.contains('anime-night-theme')) {
+                requestAnimationFrame(animateFireworks);
+            }
+        }
+
+        function toggleAnimeNightTheme() {
+            document.body.classList.toggle('anime-night-theme');
+            const isNight = document.body.classList.contains('anime-night-theme');
+            
+            if (isNight) {
+                document.getElementById('cracker-toggle-btn').innerText = '✨';
+                resizeCanvas();
+                ctx.fillStyle = '#090b16';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                requestAnimationFrame(animateFireworks);
+            } else {
+                document.getElementById('cracker-toggle-btn').innerText = '🎆';
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                fireworks = [];
+                particles = [];
+                sparks = [];
+            }
+        }
+    </script>
+</body>
+</html>
